@@ -13,7 +13,7 @@ Automated optical inspection in semiconductor manufacturing requires high defect
 ### Held-Out Test Set Performance (`n = 136`)
 * **Overall Test Accuracy:** **89.0%** (Macro F1: **0.887**) [0.1.6]
 * **Zero Defect Escapes (`none` class):** **1.000 Precision / 1.000 Recall** — 100% of defective wafers were separated from clean wafers without false negatives [0.1.6].
-* **Error Analysis:** Primary confusion occurred between `Local` (0.733 recall) and `random` (0.733 recall), reflecting physical visual overlap between small localized clusters and scattered noise at `32x32` grid resolution [0.1.6].
+* **Error Analysis:** Lowest recall occurred on `Local` (11/15 = 0.733) and `random` (11/15 = 0.733), where high-density `random` speckle patterns occasionally overlapped visually with `near full` defects (3 misclassifications) and small `Local` clusters dispersed across `Center`, `Donut`, `Scratch`, and `random` at `32x32` grid resolution.
 
 ![Confusion Matrix](wafer_confusion_matrix.png)
 
