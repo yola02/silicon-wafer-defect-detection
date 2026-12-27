@@ -20,6 +20,8 @@ Automated optical inspection in semiconductor manufacturing requires high defect
 ### OpenCV Preprocessing Visual Check
 ![OpenCV Preprocessing](opencv_preprocessing_comparison.png)
 
+* **Visual Inspection Note:** Because the raw `32x32` wafer maps were upscaled 4x to `128x128` via `INTER_NEAREST` first, each original silicon die became a `4x4` pixel block. Applying a `3x3` median filter afterward smoothed block edges slightly rather than removing full `4x4` die blocks—meaning the primary performance gain comes from resolution preservation (`INTER_NEAREST`) for ResNet18's spatial downsampling layers rather than aggressive denoising.
+
 ### Edge Inference Benchmark (Single-Image CPU Latency, 500 Runs)
 | Runtime Engine | Mean Latency | Throughput | Speedup |
 | :--- | :---: | :---: | :---: |
